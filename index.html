@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Projects | CodeAndDevelop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 20px;
+      font-family: Arial, sans-serif;
+      color: #f8fafc;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      text-align: center;
+    }
+    h1 { margin-bottom: 10px; }
+    .intro { color: #cbd5e1; margin-bottom: 34px; }
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+    }
+    .project {
+      width: min(100%, 340px);
+      padding: 28px;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      background: #1e293b;
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+    .project h2 { margin-top: 0; }
+    .project p { color: #cbd5e1; line-height: 1.5; }
+    a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover { background: #1d4ed8; }
+    footer { margin-top: 42px; color: #94a3b8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>My JavaScript Projects</h1>
+  <p class="intro">Explore my beginner-friendly HTML, CSS and JavaScript projects.</p>
+
+  <main class="projects">
+    <section class="project">
+      <h2>Analog &amp; Digital Clock</h2>
+      <p>A clock displaying the current time in analog and digital formats.</p>
+      <a href="./analog-digital-clock/">Open Clock</a>
+    </section>
+
+    <section class="project">
+      <h2>Two Ball Collision</h2>
+      <p>A canvas animation demonstrating two moving balls colliding.</p>
+      <a href="./two-ball-collision/">Open Collision</a>
+    </section>
+  </main>
+
+  <footer>Created with HTML, CSS and JavaScript</footer>
+</body>
+</html>
