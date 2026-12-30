@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timepiece — Tempo</title>
+  <meta name="description" content="A precise analog and digital clock with a countdown timer, a lap stopwatch, timezone switching, 12/24-hour modes and live world clocks." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('tempo-theme');
+      if (savedTheme === 'light') document.documentElement.dataset.theme = 'light';
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/clock.css?v=2" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Tempo — home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="1.6" />
+          <path d="M14 14V7.2M14 14l4.8 2.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="14" cy="14" r="3.1" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.4" />
+        </svg>
+        <span class="brand-name">TEMPO<sup>®</sup></span>
+      </a>
+
+      <nav class="nav" id="primaryNav" data-nav aria-label="Primary">
+        <a class="nav-link" href="index.html" aria-current="page"><span class="nav-index">01</span> Timepiece</a>
+        <a class="nav-link" href="collision.html"><span class="nav-index">02</span> Collision lab</a>
+      </nav>
+
+      <div class="header-tools">
+        <span class="header-status"><i class="pulse-dot"></i> Live &amp; ticking</span>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.1" />
+            <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" />
+          </svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="clock-main">
+    <!-- ================= Hero ================= -->
+    <section class="clock-hero wrap" aria-labelledby="pageTitle">
+      <div class="clock-copy">
+        <p class="eyebrow reveal"><span class="num">01</span> Timepiece</p>
+        <h1 class="display reveal" id="pageTitle" style="--d: 80ms">Time, <em>beautifully</em> accounted for.</h1>
+        <p class="lede reveal" style="--d: 160ms">A study in quiet precision. One analog face, one digital readout, and a countdown for whatever comes next — all synchronized to the exact second, wherever you happen to be.</p>
+
+        <div class="zone-field reveal" style="--d: 240ms">
+          <label for="timezoneSelect">Set your timezone</label>
+          <div class="select-shell">
+            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z" />
+            </svg>
+            <select id="timezoneSelect" aria-describedby="zoneHint">
+              <option value="local">My local time</option>
+              <option value="America/Los_Angeles">Los Angeles — Pacific</option>
+              <option value="America/New_York">New York — Eastern</option>
+              <option value="Europe/London">London — GMT / BST</option>
+              <option value="Europe/Paris">Paris — Central European</option>
+              <option value="Asia/Dubai">Dubai — Gulf</option>
+              <option value="Asia/Kathmandu">Kathmandu — Nepal</option>
+              <option value="Asia/Tokyo">Tokyo — Japan</option>
+              <option value="Australia/Sydney">Sydney — Eastern Australia</option>
+            </select>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+          <p class="zone-hint" id="zoneHint">The analog and digital clocks follow this choice.</p>
+        </div>
+
+        <ul class="feature-list reveal" style="--d: 320ms" aria-label="Clock features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+            Sweep-second analog
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+            12 &amp; 24-hour modes
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+            <a href="#timer" title="Jump to the countdown timer">Countdown timer</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+            <a href="#stopwatch" title="Jump to the stopwatch">Lap stopwatch</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+            Four world clocks
+          </li>
+        </ul>
+      </div>
+
+      <div class="clock-panel reveal" style="--d: 180ms" data-countdown="idle">
+        <span class="ring ring-a" aria-hidden="true"></span>
+        <span class="ring ring-b" aria-hidden="true"></span>
+
+        <div class="panel-top">
+          <span class="panel-label"><i class="live-dot"></i> Analogue</span>
+          <span class="chip" id="zoneChip">UTC+00:00</span>
+        </div>
+
+        <div class="dial-wrap">
+          <div class="dial-halo" aria-hidden="true"></div>
+          <svg class="analog-clock" id="analogClock" viewBox="0 0 400 400" role="img" aria-labelledby="clockTitle clockDesc">
+            <title id="clockTitle">Analog clock</title>
+            <desc id="clockDesc">Analog clock showing the current time.</desc>
+            <defs>
+              <radialGradient id="dialGrad" cx="38%" cy="30%" r="82%">
+                <stop offset="0%" class="dial-grad-a" />
+                <stop offset="100%" class="dial-grad-b" />
+              </radialGradient>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1" />
+                <stop offset="42%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <circle class="dial-base" cx="200" cy="200" r="184" />
+            <circle class="second-arc" id="secondArc" cx="200" cy="200" r="190" />
+            <circle class="countdown-arc" id="countdownArc" cx="200" cy="200" r="196.5" />
+            <circle class="dial-inner" cx="200" cy="200" r="139" />
+            <circle class="dial-fine" cx="200" cy="200" r="144" />
+
+            <g id="ticks" aria-hidden="true"></g>
+
+            <g class="numerals" aria-hidden="true">
+              <text x="200" y="68">12</text>
+              <text x="72" y="200">9</text>
+              <text x="200" y="332">6</text>
+            </g>
+
+            <g aria-hidden="true">
+              <rect class="date-window" x="288" y="187" width="60" height="26" rx="9" />
+              <text class="date-text" id="dialDate" x="318" y="200.5">29</text>
+            </g>
+
+            <text class="dial-sign" x="200" y="273" aria-hidden="true">TEMPO</text>
+            <text class="dial-sign-sub" x="200" y="286" aria-hidden="true">SWEEP · QUARTZ</text>
+
+            <g id="hourHand" aria-hidden="true">
+              <line class="hand hand-hour" x1="200" y1="200" x2="200" y2="106" />
+              <line class="hand hand-hour" x1="200" y1="200" x2="200" y2="222" />
+              <circle class="hand-hour-cap" cx="200" cy="112" r="3.4" />
+            </g>
+            <g id="minuteHand" aria-hidden="true">
+              <line class="hand hand-minute" x1="200" y1="200" x2="200" y2="72" />
+              <line class="hand hand-counter" x1="200" y1="200" x2="200" y2="219" />
+              <circle class="hand-minute-cap" cx="200" cy="83" r="3.2" />
+            </g>
+            <g id="secondHand" aria-hidden="true">
+              <line class="hand hand-second" x1="200" y1="221" x2="200" y2="49" />
+              <line class="hand-second-tail" x1="200" y1="200" x2="200" y2="222" />
+              <circle cx="200" cy="54" r="4.6" fill="var(--coral)" />
+            </g>
+
+            <circle class="pin-outer" cx="200" cy="200" r="7.5" />
+            <circle class="pin-middle" cx="200" cy="200" r="4" />
+            <circle class="pin-inner" cx="200" cy="200" r="1.7" />
+            <circle class="glass" cx="200" cy="200" r="184" />
+          </svg>
+        </div>
+
+        <div class="panel-bottom">
+          <span class="panel-zone">
+            <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+            <span id="panelZone">Local time</span>
+          </span>
+          <div class="panel-meta">
+            <span class="panel-sweep"><i class="sweep-icon" aria-hidden="true"></i> Sweep seconds</span>
+            <a class="panel-countdown" id="panelCountdown" href="#timer" title="Go to the countdown timer" aria-label="Go to the countdown timer">
+              <i class="cd-dot" aria-hidden="true"></i>
+              <span class="cd-label" id="panelCountdownLabel">Countdown</span>
+              <b class="cd-time" id="panelCountdownTime">00:00</b>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Digital ================= -->
+    <section class="digital-section wrap" aria-labelledby="digitalHeading">
+      <h2 class="sr-only" id="digitalHeading">Digital clock</h2>
+      <div class="digital-panel reveal" style="--d: 260ms">
+        <span class="digital-watermark" aria-hidden="true">now</span>
+
+        <div class="digital-head">
+          <span class="panel-kicker"><i></i> Digital readout</span>
+          <div class="segmented" role="group" aria-label="Time format">
+            <button type="button" data-format="12" aria-pressed="true">12H</button>
+            <button type="button" data-format="24" aria-pressed="false">24H</button>
+          </div>
+        </div>
+
+        <div class="digital-time-row">
+          <div class="digital-time" id="digitalTime" role="timer" aria-live="off" aria-atomic="true">
+            <span id="digHours">--</span><span class="colon">:</span><span id="digMinutes">--</span><span class="seconds"><span class="colon">:</span><span id="digSeconds">--</span></span>
+          </div>
+          <span class="meridiem" id="meridiem">AM</span>
+        </div>
+
+        <p class="digital-meta" aria-live="off">
+          <span class="weekday" id="digWeekday">—</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span id="digDate">—</span>
+        </p>
+
+        <div class="digital-foot">
+          <div class="zone-caption">
+            <span class="label">Reading for</span>
+            <span class="value" id="digZoneName">Local time</span>
+          </div>
+          <div class="day-progress">
+            <div class="day-progress-head">
+              <span>Day progress</span>
+              <output id="dayPercent">0%</output>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progress through the day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dayTrack">
+              <div class="progress-fill" id="dayFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Countdown timer ================= -->
+    <section class="timer-section wrap" id="timer" aria-labelledby="timerHeading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> Countdown</p>
+          <h2 class="display" id="timerHeading">Borrow a little <em>time.</em></h2>
+        </div>
+        <p class="side-note">Set a duration, press start, and let Tempo count it down. A soft chime sounds the moment the last second runs out.</p>
+      </div>
+
+      <div class="timer-panel reveal" id="timerPanel" data-state="ready" style="--d: 120ms">
+        <span class="timer-watermark" aria-hidden="true">soon.</span>
+
+        <div class="timer-head">
+          <span class="panel-kicker"><i></i> Countdown timer</span>
+          <div class="timer-head-tools">
+            <span class="timer-chip" id="timerStatus" role="status"><i class="timer-dot" aria-hidden="true"></i><span id="timerStatusText">Ready</span></span>
+            <button class="timer-sound" type="button" id="timerSound" aria-pressed="true" aria-label="Timer chime" title="Chime on — click to mute">
+              <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
+                <path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8M18.2 5.8a8.8 8.8 0 0 1 0 12.4" />
+              </svg>
+              <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
+                <path d="m15.5 9.5 5 5M20.5 9.5l-5 5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="timer-display-row">
+          <div class="timer-display" id="timerDisplay" role="timer" aria-live="off" aria-atomic="true" aria-label="5 minutes remaining">
+            <span class="t-unit"><span class="t-num" id="tHours">00</span><span class="t-label" aria-hidden="true">hours</span></span>
+            <span class="t-sep" aria-hidden="true">:</span>
+            <span class="t-unit"><span class="t-num" id="tMinutes">05</span><span class="t-label" aria-hidden="true">minutes</span></span>
+            <span class="t-sep" aria-hidden="true">:</span>
+            <span class="t-unit"><span class="t-num" id="tSeconds">00</span><span class="t-label" aria-hidden="true">seconds</span></span>
+          </div>
+        </div>
+
+        <div class="timer-track-wrap">
+          <div class="timer-track" id="timerTrack" role="progressbar" aria-label="Countdown progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="timer-fill" id="timerFill"></div>
+          </div>
+          <div class="timer-track-ends" aria-hidden="true">
+            <span>Elapsed <b id="timerElapsed">00:00</b></span>
+            <span>Remaining <b id="timerRemaining">05:00</b></span>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-primary" type="button" id="timerToggle" data-mode="idle">
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .93.5l10.2-6.8a.6.6 0 0 0 0-1L8.93 4.7A.6.6 0 0 0 8 5.2Z" /></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" /><rect x="13.5" y="5" width="4" height="14" rx="1.2" /></svg>
+            <svg class="i-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" /><path d="M4 4.5V9h4.5" /></svg>
+            <span id="timerToggleLabel">Start</span>
+          </button>
+          <button class="btn" type="button" id="timerReset" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" /><path d="M4 4.5V9h4.5" /></svg>
+            Reset
+          </button>
+        </div>
+
+        <div class="timer-settings">
+          <div class="timer-setting">
+            <span class="timer-setting-label" id="timerPresetLabel">Quick set</span>
+            <div class="timer-presets" role="group" aria-labelledby="timerPresetLabel">
+              <button class="preset-chip" type="button" data-preset="60" aria-pressed="false">1 min</button>
+              <button class="preset-chip" type="button" data-preset="300" aria-pressed="true">5 min</button>
+              <button class="preset-chip" type="button" data-preset="600" aria-pressed="false">10 min</button>
+              <button class="preset-chip" type="button" data-preset="1500" aria-pressed="false">25 min</button>
+              <button class="preset-chip" type="button" data-preset="3600" aria-pressed="false">1 hour</button>
+            </div>
+          </div>
+
+          <div class="timer-setting">
+            <span class="timer-setting-label" id="timerCustomLabel">Custom duration</span>
+            <div class="timer-fields" role="group" aria-labelledby="timerCustomLabel">
+              <label class="timer-field">
+                <input id="timerHours" type="number" inputmode="numeric" min="0" max="23" step="1" value="00" aria-label="Hours" autocomplete="off" />
+                <span aria-hidden="true">hr</span>
+              </label>
+              <label class="timer-field">
+                <input id="timerMinutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="05" aria-label="Minutes" autocomplete="off" />
+                <span aria-hidden="true">min</span>
+              </label>
+              <label class="timer-field">
+                <input id="timerSeconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="00" aria-label="Seconds" autocomplete="off" />
+                <span aria-hidden="true">sec</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Stopwatch ================= -->
+    <section class="stopwatch-section wrap" id="stopwatch" aria-labelledby="stopwatchHeading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">03</span> Stopwatch</p>
+          <h2 class="display" id="stopwatchHeading">Own every <em>split second.</em></h2>
+        </div>
+        <p class="side-note">Count up from zero with hundredth-of-a-second precision. Record laps as you go — the quickest and slowest splits are called out for you.</p>
+      </div>
+
+      <div class="timer-panel sw-panel reveal" id="stopwatchPanel" data-sw-state="ready" style="--d: 120ms">
+        <span class="timer-watermark" aria-hidden="true">go.</span>
+
+        <div class="timer-head">
+          <span class="panel-kicker"><i></i> Stopwatch</span>
+          <div class="timer-head-tools">
+            <span class="timer-chip" id="swStatus" role="status"><i class="timer-dot" aria-hidden="true"></i><span id="swStatusText">Ready</span></span>
+          </div>
+        </div>
+
+        <div class="timer-display-row sw-display-row">
+          <div class="timer-display sw-display" id="swDisplay" role="timer" aria-live="off" aria-atomic="true" aria-label="Stopwatch at 0 seconds">
+            <span class="t-unit"><span class="t-num" id="swHours">00</span><span class="t-label" aria-hidden="true">hours</span></span>
+            <span class="t-sep" aria-hidden="true">:</span>
+            <span class="t-unit"><span class="t-num" id="swMinutes">00</span><span class="t-label" aria-hidden="true">minutes</span></span>
+            <span class="t-sep" aria-hidden="true">:</span>
+            <span class="t-unit"><span class="t-num" id="swSeconds">00</span><span class="t-label" aria-hidden="true">seconds</span></span>
+            <span class="t-sep sw-dot" aria-hidden="true">.</span>
+            <span class="sw-cs" id="swCentis" aria-hidden="true">00</span>
+          </div>
+        </div>
+
+        <div class="sw-controls">
+          <button class="btn btn-primary" type="button" id="swToggle" data-mode="idle">
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .93.5l10.2-6.8a.6.6 0 0 0 0-1L8.93 4.7A.6.6 0 0 0 8 5.2Z" /></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" /><rect x="13.5" y="5" width="4" height="14" rx="1.2" /></svg>
+            <span id="swToggleLabel">Start</span>
+          </button>
+          <button class="btn" type="button" id="swLap" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4" /><path d="M6 5h11l-2.2 4 2.2 4H6" /></svg>
+            Lap
+          </button>
+          <button class="btn" type="button" id="swReset" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" /><path d="M4 4.5V9h4.5" /></svg>
+            Reset
+          </button>
+        </div>
+
+        <div class="sw-laps">
+          <div class="sw-laps-head" aria-hidden="true">
+            <span>Lap</span>
+            <span>Split</span>
+            <span>Total</span>
+            <span></span>
+          </div>
+          <ol class="sw-lap-list" id="swLapList" aria-label="Recorded laps, newest first" hidden></ol>
+          <p class="sw-laps-empty" id="swLapsEmpty">No laps yet — press <b>Lap</b> while the stopwatch runs.</p>
+          <p class="sr-only" id="swAnnounce" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= World clocks ================= -->
+    <section class="world-section wrap" aria-labelledby="worldHeading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">04</span> Around the globe</p>
+          <h2 class="display" id="worldHeading">Elsewhere, <em>right now.</em></h2>
+        </div>
+        <p class="side-note">Four cities, four moments in time. Each dial moves with its own sky, independent of the timezone you picked above.</p>
+      </div>
+
+      <div class="world-grid" id="worldGrid">
+        <article class="world-card" data-zone="America/New_York" data-city="New York">
+          <div class="world-card-top">
+            <div>
+              <h3 class="world-city">New York</h3>
+              <span class="world-country">United States</span>
+            </div>
+            <span class="world-offset" data-offset>UTC</span>
+          </div>
+          <svg class="mini-clock" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="mini-ring" cx="24" cy="24" r="21" />
+            <g data-mini-hour><line class="mini-hour" x1="24" y1="24" x2="24" y2="14" /></g>
+            <g data-mini-minute><line class="mini-minute" x1="24" y1="24" x2="24" y2="9.5" /></g>
+            <circle class="mini-dot" cx="24" cy="24" r="2" />
+          </svg>
+          <div class="world-time" data-time>--:-- <span class="w-ampm">--</span></div>
+          <div class="world-day" data-day>—</div>
+        </article>
+
+        <article class="world-card" data-zone="Europe/London" data-city="London">
+          <div class="world-card-top">
+            <div>
+              <h3 class="world-city">London</h3>
+              <span class="world-country">United Kingdom</span>
+            </div>
+            <span class="world-offset" data-offset>UTC</span>
+          </div>
+          <svg class="mini-clock" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="mini-ring" cx="24" cy="24" r="21" />
+            <g data-mini-hour><line class="mini-hour" x1="24" y1="24" x2="24" y2="14" /></g>
+            <g data-mini-minute><line class="mini-minute" x1="24" y1="24" x2="24" y2="9.5" /></g>
+            <circle class="mini-dot" cx="24" cy="24" r="2" />
+          </svg>
+          <div class="world-time" data-time>--:-- <span class="w-ampm">--</span></div>
+          <div class="world-day" data-day>—</div>
+        </article>
+
+        <article class="world-card" data-zone="Asia/Tokyo" data-city="Tokyo">
+          <div class="world-card-top">
+            <div>
+              <h3 class="world-city">Tokyo</h3>
+              <span class="world-country">Japan</span>
+            </div>
+            <span class="world-offset" data-offset>UTC</span>
+          </div>
+          <svg class="mini-clock" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="mini-ring" cx="24" cy="24" r="21" />
+            <g data-mini-hour><line class="mini-hour" x1="24" y1="24" x2="24" y2="14" /></g>
+            <g data-mini-minute><line class="mini-minute" x1="24" y1="24" x2="24" y2="9.5" /></g>
+            <circle class="mini-dot" cx="24" cy="24" r="2" />
+          </svg>
+          <div class="world-time" data-time>--:-- <span class="w-ampm">--</span></div>
+          <div class="world-day" data-day>—</div>
+        </article>
+
+        <article class="world-card" data-zone="Asia/Kathmandu" data-city="Kathmandu">
+          <div class="world-card-top">
+            <div>
+              <h3 class="world-city">Kathmandu</h3>
+              <span class="world-country">Nepal</span>
+            </div>
+            <span class="world-offset" data-offset>UTC</span>
+          </div>
+          <svg class="mini-clock" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="mini-ring" cx="24" cy="24" r="21" />
+            <g data-mini-hour><line class="mini-hour" x1="24" y1="24" x2="24" y2="14" /></g>
+            <g data-mini-minute><line class="mini-minute" x1="24" y1="24" x2="24" y2="9.5" /></g>
+            <circle class="mini-dot" cx="24" cy="24" r="2" />
+          </svg>
+          <div class="world-time" data-time>--:-- <span class="w-ampm">--</span></div>
+          <div class="world-day" data-day>—</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= Next experiment ================= -->
+    <section class="next-cta wrap" aria-labelledby="ctaHeading">
+      <div class="cta-card reveal">
+        <div>
+          <p class="eyebrow"><span class="num">Next</span> Experiment 02</p>
+          <h2 class="display" id="ctaHeading">Matter in <em>motion.</em></h2>
+          <p class="cta-note">Two bodies, one perfectly elastic exchange. Step into the collision lab and play with the physics.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="collision.html">
+            Enter collision lab
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note"><b>Tempo</b> — studies in time &amp; motion. Built with plain HTML, CSS and JavaScript.</p>
+      <div class="footer-meta">
+        <a href="index.html">Timepiece</a>
+        <a href="collision.html">Collision lab</a>
+        <span>© <span data-year>2026</span> Tempo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js?v=2"></script>
+  <script src="js/clock.js?v=2"></script>
+  <script src="js/timer.js?v=2"></script>
+  <script src="js/stopwatch.js?v=2"></script>
+</body>
+</html>
